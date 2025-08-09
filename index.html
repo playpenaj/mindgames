@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brainy Kids Games</title>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Global Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Comic Neue', cursive;
+            background-color: #f0f8ff;
+            color: #333;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Baloo 2', cursive;
+            color: #ff6b6b;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        button {
+            background-color: #4dabf7;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 10px 20px;
+            font-family: 'Baloo 2', cursive;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin: 5px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+        
+        button:hover {
+            background-color: #339af0;
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        
+        button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        input {
+            padding: 10px 15px;
+            border-radius: 50px;
+            border: 2px solid #4dabf7;
+            font-family: 'Comic Neue', cursive;
+            font-size: 1rem;
+            margin: 5px;
+        }
+        
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+        
+        input[type="number"]::-webkit-outer-spin-button,
+        input[type="number"]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+        
+        /* Main Menu Styles */
+        .player-info {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .games {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .game-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 20px;
+            width: 250px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.3s;
+            border: 3px solid #4dabf7;
+        }
+        
+        .game-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+            border-color: #ff6b6b;
+        }
+        
+        .high-scores {
+            background-color: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 500px;
+            border: 2px dashed #4dabf7;
+        }
+        
+        .score-entry {
+            margin: 10px 0;
+            font-size: 1.1rem;
+        }
+        
+        /* Game Container Styles */
+        .game-container {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .game-info {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 15px 0;
+            font-size: 1.2rem;
+        }
+        
+        .game-info div {
+            background-color: #e3f2fd;
+            padding: 10px 15px;
+            border-radius: 50px;
+            min-width: 100px;
+        }
+        
+        #message {
+            font-size: 1.2rem;
+            margin: 15px 0;
+            min-height: 30px;
+            color: #ff6b6b;
+        }
+        
+        /* Instructions Styles */
+        .instructions {
+            background-color: #fff9e6;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 2px solid #ffd166;
+            text-align: left;
+        }
+        
+        .instructions h3 {
+            color: #06d6a0;
+            margin-bottom: 10px;
+        }
+        
+        .instructions ul {
+            padding-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 8px;
+        }
+        
+        /* Memory Matrix Styles */
+        #memoryBoard {
+            display: grid;
+            grid-gap: 10px;
+            justify-content: center;
+            margin: 20px auto;
+        }
+        
+        .memory-cell {
+            width: 60px;
+            height: 60px;
+            background-color: #e3f2fd;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .memory-cell.active {
+            background-color: #4dabf7;
+            transform: scale(0.95);
+        }
+        
+        /* Math Puzzle Styles */
+        #mathProblem {
+            font-size: 2.5rem;
+            margin: 20px 0;
+            color: #4dabf7;
+        }
+        
+        #mathAnswer {
+            font-size: 1.2rem;
+            width: 100px;
+            text-align: center;
+        }
+        
+        /* Pattern Master Styles */
+        #patternDisplay {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .pattern-item {
+            width: 60px;
+            height: 60px;
+            background-color: #e3f2fd;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        #patternOptions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .pattern-option {
+            width: 70px;
+            height: 70px;
+            background-color: #e3f2fd;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .pattern-option:hover {
+            transform: scale(1.1);
+            background-color: #4dabf7;
+            color: white;
+        }
+        
+        /* Back Button */
+        #backButton {
+            background-color: #ff6b6b;
+            margin-top: 20px;
+        }
+        
+        #backButton:hover {
+            background-color: #ff5252;
+        }
+
+        /* Animation Styles */
+        .celebration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background-color: #f00;
+            border-radius: 50%;
+            animation: confetti-fall 3s ease-in-out forwards;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .level-up {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4rem;
+            font-family: 'Baloo 2', cursive;
+            color: #ff6b6b;
+            text-shadow: 3px 3px 0 #fff, 5px 5px 0 #4dabf7;
+            animation: zoom-bounce 1s ease-in-out;
+            z-index: 1001;
+        }
+
+        @keyframes zoom-bounce {
+            0% {
+                transform: translate(-50%, -50%) scale(0.1);
+                opacity: 0;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.2);
+                opacity: 1;
+            }
+            70% {
+                transform: translate(-50%, -50%) scale(0.9);
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        .success-flash {
+            animation: success-flash 0.5s ease-in-out;
+        }
+
+        @keyframes success-flash {
+            0% {
+                background-color: transparent;
+            }
+            50% {
+                background-color: rgba(77, 171, 247, 0.3);
+            }
+            100% {
+                background-color: transparent;
+            }
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Main Menu -->
+        <div id="mainMenu">
+            <h1>Brainy Kids Games</h1>
+            
+            <div class="player-info">
+                <input type="text" id="playerName" placeholder="Enter your name">
+                <button id="saveName">Save Name</button>
+            </div>
+            
+            <div class="high-scores">
+                <h2>High Scores</h2>
+                <div id="scoreDisplay"></div>
+            </div>
+            
+            <div class="games">
+                <div class="game-card" id="memoryGameBtn">
+                    <h2>Memory Matrix</h2>
+                    <p>Remember and repeat the pattern!</p>
+                </div>
+                <div class="game-card" id="mathGameBtn">
+                    <h2>Math Puzzle</h2>
+                    <p>Solve equations before time runs out!</p>
+                </div>
+                <div class="game-card" id="patternGameBtn">
+                    <h2>Pattern Master</h2>
+                    <p>Complete the sequence!</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Memory Matrix Game -->
+        <div class="game-container" id="memoryGame">
+            <h1>Memory Matrix</h1>
+            
+            <div class="instructions">
+                <h3>How to Play:</h3>
+                <ul>
+                    <li>Watch the highlighted cells carefully</li>
+                    <li>Remember the sequence of colors</li>
+                    <li>Click the cells in the same order when it's your turn</li>
+                    <li>Each level adds more cells to remember</li>
+                    <li>Get as far as you can!</li>
+                </ul>
+            </div>
+            
+            <div class="game-info">
+                <div>Level: <span id="memoryLevel">1</span></div>
+                <div>Score: <span id="memoryScore">0</span></div>
+            </div>
+            <div id="memoryBoard"></div>
+            <div id="memoryMessage"></div>
+            <button id="memoryStartBtn">Start Game</button>
+            <button id="backButton">Back to Menu</button>
+        </div>
+        
+        <!-- Math Puzzle Game -->
+        <div class="game-container" id="mathGame">
+            <h1>Math Puzzle</h1>
+            
+            <div class="instructions">
+                <h3>How to Play:</h3>
+                <ul>
+                    <li>Solve the math problems as quickly as you can</li>
+                    <li>Type your answer in the box and press Enter or click Submit</li>
+                    <li>Each correct answer gives you points and more time</li>
+                    <li>Wrong answers reduce your time</li>
+                    <li>The game ends when time runs out</li>
+                    <li>Problems get harder as you level up!</li>
+                </ul>
+            </div>
+            
+            <div class="game-info">
+                <div>Level: <span id="mathLevel">1</span></div>
+                <div>Score: <span id="mathScore">0</span></div>
+                <div>Time: <span id="mathTime">30</span>s</div>
+            </div>
+            <div id="mathProblem"></div>
+            <input type="number" id="mathAnswer" placeholder="Your answer" inputmode="numeric">
+            <button id="mathSubmit">Submit</button>
+            <div id="mathMessage"></div>
+            <button id="mathStartBtn">Start Game</button>
+            <button id="backButton2">Back to Menu</button>
+        </div>
+        
+        <!-- Pattern Master Game -->
+        <div class="game-container" id="patternGame">
+            <h1>Pattern Master</h1>
+            
+            <div class="instructions">
+                <h3>How to Play:</h3>
+                <ul>
+                    <li>Look carefully at the pattern</li>
+                    <li>Figure out what comes next in the sequence</li>
+                    <li>Click on the option that continues the pattern</li>
+                    <li>Patterns get more complex as you level up</li>
+                    <li>Can you master all the patterns?</li>
+                </ul>
+            </div>
+            
+            <div class="game-info">
+                <div>Level: <span id="patternLevel">1</span></div>
+                <div>Score: <span id="patternScore">0</span></div>
+            </div>
+            <div id="patternDisplay"></div>
+            <div id="patternOptions"></div>
+            <div id="patternMessage"></div>
+            <button id="patternStartBtn">Start Game</button>
+            <button id="backButton3">Back to Menu</button>
+        </div>
+    </div>
+
+    <script>
+        // Global Variables
+        let playerName = '';
+        
+        // DOM Elements
+        const mainMenu = document.getElementById('mainMenu');
+        const memoryGame = document.getElementById('memoryGame');
+        const mathGame = document.getElementById('mathGame');
+        const patternGame = document.getElementById('patternGame');
+        
+        // High Scores
+        let highScores = JSON.parse(localStorage.getItem('highScores')) || {
+            'Memory Matrix': { name: '', score: 0 },
+            'Math Puzzle': { name: '', score: 0 },
+            'Pattern Master': { name: '', score: 0 }
+        };
+        
+        // Initialize the app
+        function init() {
+            // Load player name if exists
+            playerName = localStorage.getItem('playerName') || '';
+            document.getElementById('playerName').value = playerName;
+            
+            // Display high scores
+            displayHighScores();
+            
+            // Set up event listeners
+            setupEventListeners();
+        }
+        
+        // Display high scores
+        function displayHighScores() {
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            scoreDisplay.innerHTML = '';
+            
+            for (const game in highScores) {
+                if (highScores[game].score > 0) {
+                    const div = document.createElement('div');
+                    div.className = 'score-entry';
+                    div.innerHTML = `<strong>${game}:</strong> ${highScores[game].name} - ${highScores[game].score}`;
+                    scoreDisplay.appendChild(div);
+                }
+            }
+        }
+        
+        // Save high score
+        function saveHighScore(game, score) {
+            if (!playerName) playerName = 'Anonymous';
+            
+            if (score > highScores[game].score) {
+                highScores[game] = { name: playerName, score: score };
+                localStorage.setItem('highScores', JSON.stringify(highScores));
+                return true;
+            }
+            return false;
+        }
+        
+        // Set up event listeners
+        function setupEventListeners() {
+            // Main menu
+            document.getElementById('saveName').addEventListener('click', savePlayerName);
+            document.getElementById('memoryGameBtn').addEventListener('click', () => showGame('memory'));
+            document.getElementById('mathGameBtn').addEventListener('click', () => showGame('math'));
+            document.getElementById('patternGameBtn').addEventListener('click', () => showGame('pattern'));
+            
+            // Back buttons
+            document.getElementById('backButton').addEventListener('click', () => showMainMenu());
+            document.getElementById('backButton2').addEventListener('click', () => showMainMenu());
+            document.getElementById('backButton3').addEventListener('click', () => showMainMenu());
+            
+            // Initialize games
+            initMemoryGame();
+            initMathGame();
+            initPatternGame();
+        }
+        
+        // Save player name
+        function savePlayerName() {
+            playerName = document.getElementById('playerName').value.trim();
+            if (playerName) {
+                localStorage.setItem('playerName', playerName);
+                alert('Name saved!');
+            }
+        }
+        
+        // Show game screen
+        function showGame(game) {
+            mainMenu.style.display = 'none';
+            memoryGame.style.display = 'none';
+            mathGame.style.display = 'none';
+            patternGame.style.display = 'none';
+            
+            switch(game) {
+                case 'memory':
+                    memoryGame.style.display = 'block';
+                    break;
+                case 'math':
+                    mathGame.style.display = 'block';
+                    break;
+                case 'pattern':
+                    patternGame.style.display = 'block';
+                    break;
+            }
+        }
+        
+        // Show main menu
+        function showMainMenu() {
+            mainMenu.style.display = 'block';
+            memoryGame.style.display = 'none';
+            mathGame.style.display = 'none';
+            patternGame.style.display = 'none';
+            displayHighScores();
+        }
+        
+        /* Memory Matrix Game */
+        function initMemoryGame() {
+            const gameBoard = document.getElementById('memoryBoard');
+            const startBtn = document.getElementById('memoryStartBtn');
+            const levelDisplay = document.getElementById('memoryLevel');
+            const scoreDisplay = document.getElementById('memoryScore');
+            const messageDisplay = document.getElementById('memoryMessage');
+            
+            let level = 1;
+            let score = 0;
+            let sequence = [];
+            let playerSequence = [];
+            let canClick = false;
+            
+            // Celebration function
+            function createCelebration() {
+                // Create level-up text
+                const levelUp = document.createElement('div');
+                levelUp.className = 'level-up';
+                levelUp.textContent = `Level ${level}!`;
+                document.body.appendChild(levelUp);
+
+                // Create confetti
+                const celebration = document.createElement('div');
+                celebration.className = 'celebration';
+                
+                const colors = ['#ff6b6b', '#4dabf7', '#ffd166', '#06d6a0', '#a051f2'];
+                for (let i = 0; i < 50; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.left = `${Math.random() * 100}%`;
+                    confetti.style.animationDelay = `${Math.random() * 0.5}s`;
+                    celebration.appendChild(confetti);
+                }
+                
+                document.body.appendChild(celebration);
+
+                // Flash the game container
+                const gameContainer = document.getElementById('memoryGame');
+                gameContainer.classList.add('success-flash');
+
+                // Remove elements after animation
+                setTimeout(() => {
+                    levelUp.remove();
+                    celebration.remove();
+                    gameContainer.classList.remove('success-flash');
+                }, 3000);
+            }
+            
+            // Start the game
+            function startGame() {
+                level = 1;
+                score = 0;
+                updateDisplays();
+                startBtn.disabled = true;
+                messageDisplay.textContent = 'Watch the pattern...';
+                setTimeout(generateSequence, 1000);
+            }
+            
+            // Generate the sequence to remember
+            function generateSequence() {
+                sequence = [];
+                const cells = document.querySelectorAll('.memory-cell');
+                
+                for (let i = 0; i < level + 1; i++) {
+                    const randomIndex = Math.floor(Math.random() * cells.length);
+                    sequence.push(randomIndex);
+                }
+                
+                playSequence();
+            }
+            
+            // Show the sequence to the player
+            function playSequence() {
+                initBoard();
+                let i = 0;
+                const cells = document.querySelectorAll('.memory-cell');
+                const interval = setInterval(() => {
+                    if (i >= sequence.length) {
+                        clearInterval(interval);
+                        canClick = true;
+                        messageDisplay.textContent = 'Your turn! Repeat the pattern.';
+                        return;
+                    }
+                    
+                    const index = sequence[i];
+                    cells[index].classList.add('active');
+                    setTimeout(() => {
+                        cells[index].classList.remove('active');
+                    }, 500);
+                    i++;
+                }, 1000);
+            }
+            
+            // Initialize the game board
+            function initBoard() {
+                gameBoard.innerHTML = '';
+                gameBoard.style.gridTemplateColumns = `repeat(${Math.min(level + 1, 6)}, 70px)`;
+                
+                const cells = Math.min((level + 1) * (level + 1), 36); // Up to 6x6 grid
+                for (let i = 0; i < cells; i++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'memory-cell';
+                    cell.dataset.index = i;
+                    cell.addEventListener('click', handleCellClick);
+                    gameBoard.appendChild(cell);
+                }
+            }
+            
+            // Handle player's click
+            function handleCellClick(e) {
+                if (!canClick) return;
+                
+                const index = parseInt(e.target.dataset.index);
+                playerSequence.push(index);
+                e.target.classList.add('active');
+                setTimeout(() => {
+                    e.target.classList.remove('active');
+                }, 300);
+                
+                // Check if the sequence is correct
+                for (let i = 0; i < playerSequence.length; i++) {
+                    if (playerSequence[i] !== sequence[i]) {
+                        endGame();
+                        return;
+                    }
+                }
+                
+                // If sequence complete
+                if (playerSequence.length === sequence.length) {
+                    canClick = false;
+                    playerSequence = [];
+                    score += level * 10;
+                    level++;
+                    updateDisplays();
+                    
+                    if (level > 10) {
+                        messageDisplay.textContent = 'Amazing! You beat all levels!';
+                        setTimeout(startGame, 3000);
+                        return;
+                    }
+                    
+                    // Add celebration
+                    createCelebration();
+                    
+                    messageDisplay.textContent = 'Correct! Next level...';
+                    setTimeout(() => {
+                        messageDisplay.textContent = 'Watch the pattern...';
+                        setTimeout(generateSequence, 1000);
+                    }, 1500);
+                }
+            }
+            
+            // End the game
+            function endGame() {
+                canClick = false;
+                messageDisplay.textContent = `Game Over! Final Score: ${score}`;
+                startBtn.disabled = false;
+                
+                // Save high score
+                const isHighScore = saveHighScore('Memory Matrix', score);
+                if (isHighScore) {
+                    messageDisplay.textContent += ' - New High Score!';
+                }
+            }
+            
+            // Update displays
+            function updateDisplays() {
+                levelDisplay.textContent = level;
+                scoreDisplay.textContent = score;
+            }
+            
+            // Event listeners
+            startBtn.addEventListener('click', startGame);
+        }
+        
+        /* Math Puzzle Game */
+        function initMathGame() {
+            const problemDisplay = document.getElementById('mathProblem');
+            const answerInput = document.getElementById('mathAnswer');
+            const submitBtn = document.getElementById('mathSubmit');
+            const startBtn = document.getElementById('mathStartBtn');
+            const levelDisplay = document.getElementById('mathLevel');
+            const scoreDisplay = document.getElementById('mathScore');
+            const timeDisplay = document.getElementById('mathTime');
+            const messageDisplay = document.getElementById('mathMessage');
+            
+            let level = 1;
+            let score = 0;
+            let timeLeft = 30;
+            let timer;
+            let currentProblem = {};
+            
+            // Celebration function
+            function createMathCelebration() {
+                const levelUp = document.createElement('div');
+                levelUp.className = 'level-up';
+                levelUp.textContent = `Level ${level}!`;
+                document.body.appendChild(levelUp);
+
+                // Flash the game container
+                const gameContainer = document.getElementById('mathGame');
+                gameContainer.classList.add('success-flash');
+
+                // Remove elements after animation
+                setTimeout(() => {
+                    levelUp.remove();
+                    gameContainer.classList.remove('success-flash');
+                }, 1000);
+            }
+            
+            // Start the game
+            function startGame() {
+                level = 1;
+                score = 0;
+                timeLeft = 30;
+                updateDisplays();
+                startBtn.disabled = true;
+                answerInput.disabled = false;
+                submitBtn.disabled = false;
+                answerInput.value = '';
+                answerInput.focus();
+                generateProblem();
+                startTimer();
+            }
+            
+            // Generate a math problem
+            function generateProblem() {
+                const operations = ['+', '-', '*'];
+                let a, b, answer;
+                let operation = operations[Math.floor(Math.random() * operations.length)];
+                
+                // Increase difficulty with level
+                switch(operation) {
+                    case '+':
+                        a = Math.floor(Math.random() * (level * 5)) + 1;
+                        b = Math.floor(Math.random() * (level * 5)) + 1;
+                        answer = a + b;
+                        break;
+                    case '-':
+                        a = Math.floor(Math.random() * (level * 5)) + 1;
+                        b = Math.floor(Math.random() * a) + 1;
+                        answer = a - b;
+                        break;
+                    case '*':
+                        a = Math.floor(Math.random() * (level * 2)) + 1;
+                        b = Math.floor(Math.random() * (level * 2)) + 1;
+                        answer = a * b;
+                        break;
+                }
+                
+                currentProblem = { a, b, operation, answer };
+                problemDisplay.textContent = `${a} ${operation} ${b} = ?`;
+            }
+            
+            // Check the answer
+            function checkAnswer() {
+                const playerAnswer = parseInt(answerInput.value);
+                
+                if (isNaN(playerAnswer)) {
+                    messageDisplay.textContent = 'Please enter a number!';
+                    return;
+                }
+                
+                if (playerAnswer === currentProblem.answer) {
+                    score += level * 5;
+                    timeLeft += 3; // Bonus time
+                    if (timeLeft > 30) timeLeft = 30;
+                    level++;
+                    updateDisplays();
+                    messageDisplay.textContent = 'Correct!';
+                    
+                    // Add celebration
+                    createMathCelebration();
+                } else {
+                    timeLeft -= 3; // Penalty
+                    messageDisplay.textContent = 'Try again!';
+                }
+                
+                answerInput.value = '';
+                generateProblem();
+            }
+            
+            // Timer function
+            function startTimer() {
+                clearInterval(timer);
+                timer = setInterval(() => {
+                    timeLeft--;
+                    timeDisplay.textContent = timeLeft;
+                    
+                    if (timeLeft <= 0) {
+                        endGame();
+                    }
+                }, 1000);
+            }
+            
+            // End the game
+            function endGame() {
+                clearInterval(timer);
+                answerInput.disabled = true;
+                submitBtn.disabled = true;
+                startBtn.disabled = false;
+                messageDisplay.textContent = `Game Over! Final Score: ${score}`;
+                
+                // Save high score
+                const isHighScore = saveHighScore('Math Puzzle', score);
+                if (isHighScore) {
+                    messageDisplay.textContent += ' - New High Score!';
+                }
+            }
+            
+            // Update displays
+            function updateDisplays() {
+                levelDisplay.textContent = level;
+                scoreDisplay.textContent = score;
+                timeDisplay.textContent = timeLeft;
+            }
+            
+            // Event listeners
+            startBtn.addEventListener('click', startGame);
+            submitBtn.addEventListener('click', checkAnswer);
+            answerInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    checkAnswer();
+                }
+            });
+        }
+        
+        /* Pattern Master Game */
+        function initPatternGame() {
+            const patternDisplay = document.getElementById('patternDisplay');
+            const optionsDisplay = document.getElementById('patternOptions');
+            const startBtn = document.getElementById('patternStartBtn');
+            const levelDisplay = document.getElementById('patternLevel');
+            const scoreDisplay = document.getElementById('patternScore');
+            const messageDisplay = document.getElementById('patternMessage');
+            
+            let level = 1;
+            let score = 0;
+            let currentPattern = [];
+            let correctAnswer = '';
+            
+            // Celebration function
+            function createPatternCelebration() {
+                const levelUp = document.createElement('div');
+                levelUp.className = 'level-up';
+                levelUp.textContent = `Level ${level}!`;
+                document.body.appendChild(levelUp);
+
+                // Create floating shapes animation
+                const celebration = document.createElement('div');
+                celebration.className = 'celebration';
+                
+                const shapes = ['🔴', '🔵', '🟢', '🟡', '⭐', '🌈'];
+                for (let i = 0; i < 30; i++) {
+                    const shape = document.createElement('div');
+                    shape.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+                    shape.style.position = 'absolute';
+                    shape.style.left = `${Math.random() * 100}%`;
+                    shape.style.fontSize = `${Math.random() * 2 + 1}rem`;
+                    shape.style.animation = `float-up ${Math.random() * 2 + 1}s ease-in forwards`;
+                    shape.style.animationDelay = `${Math.random() * 0.5}s`;
+                    celebration.appendChild(shape);
+                }
+                
+                document.body.appendChild(celebration);
+
+                // Flash the game container
+                const gameContainer = document.getElementById('patternGame');
+                gameContainer.classList.add('success-flash');
+
+                // Remove elements after animation
+                setTimeout(() => {
+                    levelUp.remove();
+                    celebration.remove();
+                    gameContainer.classList.remove('success-flash');
+                }, 2000);
+            }
+            
+            // Start the game
+            function startGame() {
+                level = 1;
+                score = 0;
+                updateDisplays();
+                startBtn.disabled = true;
+                nextLevel();
+            }
+            
+            // Generate next level
+            function nextLevel() {
+                currentPattern = [];
+                patternDisplay.innerHTML = '';
+                optionsDisplay.innerHTML = '';
+                messageDisplay.textContent = 'Identify the pattern...';
+                
+                // Determine pattern type based on level
+                const patternType = level < 3 ? 'color' : 
+                                    level < 6 ? 'shape' : 
+                                    level < 9 ? 'number' : 'direction';
+                
+                // Generate pattern
+                switch(patternType) {
+                    case 'color':
+                        generateColorPattern();
+                        break;
+                    case 'shape':
+                        generateShapePattern();
+                        break;
+                    case 'number':
+                        generateNumberPattern();
+                        break;
+                    case 'direction':
+                        generateDirectionPattern();
+                        break;
+                }
+            }
+            
+            // Color pattern
+            function generateColorPattern() {
+                const colors = ['🔴', '🔵', '🟢', '🟡'];
+                const sequenceLength = level + 1;
+                
+                // Create pattern
+                for (let i = 0; i < sequenceLength; i++) {
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    currentPattern.push(color);
+                    
+                    const item = document.createElement('div');
+                    item.className = 'pattern-item';
+                    item.textContent = color;
+                    patternDisplay.appendChild(item);
+                }
+                
+                // Determine correct answer (last item in pattern)
+                correctAnswer = currentPattern[currentPattern.length - 1];
+                
+                // Generate options
+                const options = [correctAnswer];
+                while (options.length < 4) {
+                    const randomOption = colors[Math.floor(Math.random() * colors.length)];
+                    if (!options.includes(randomOption)) {
+                        options.push(randomOption);
+                    }
+                }
+                
+                // Shuffle options
+                options.sort(() => Math.random() - 0.5);
+                
+                // Display options
+                options.forEach(option => {
+                    const opt = document.createElement('div');
+                    opt.className = 'pattern-option';
+                    opt.textContent = option;
+                    opt.addEventListener('click', () => checkAnswer(option));
+                    optionsDisplay.appendChild(opt);
+                });
+            }
+            
+            // Shape pattern (simplified for this example)
+            function generateShapePattern() {
+                const shapes = ['▲', '▼', '◀', '▶'];
+                // Similar implementation to color pattern
+                // Would create shape sequences and options
+            }
+            
+            // Number pattern (simplified for this example)
+            function generateNumberPattern() {
+                // Would create numeric sequences (2,4,6,... or 1,3,5,...)
+                // With options to continue the sequence
+            }
+            
+            // Direction pattern (simplified for this example)
+            function generateDirectionPattern() {
+                // Would create arrow sequences (up, down, left, right)
+            }
+            
+            // Check the answer
+            function checkAnswer(selected) {
+                if (selected === correctAnswer) {
+                    score += level * 7;
+                    level++;
+                    updateDisplays();
+                    messageDisplay.textContent = 'Correct! Next level...';
+                    
+                    // Add celebration
+                    createPatternCelebration();
+                    
+                    setTimeout(nextLevel, 1500);
+                } else {
+                    endGame();
+                }
+            }
+            
+            // End the game
+            function endGame() {
+                messageDisplay.textContent = `Game Over! Final Score: ${score}`;
+                startBtn.disabled = false;
+                
+                // Save high score
+                const isHighScore = saveHighScore('Pattern Master', score);
+                if (isHighScore) {
+                    messageDisplay.textContent += ' - New High Score!';
+                }
+            }
+            
+            // Update displays
+            function updateDisplays() {
+                levelDisplay.textContent = level;
+                scoreDisplay.textContent = score;
+            }
+            
+            // Event listeners
+            startBtn.addEventListener('click', startGame);
+        }
+        
+        // Initialize the app when the page loads
+        window.onload = init;
+    </script>
+</body>
+</html>
